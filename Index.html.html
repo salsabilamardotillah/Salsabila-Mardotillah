@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Keren</title>
+
+
+    <!-- Jelaskan Kodingan ini apa -->
+    <script src="https://cdn.tailwindcss.com"></script> <!--Kodingan untuk memanggil TailwindCSS dari internet. Dengan ini bisa menggunakan class seperti bg-gray-800, rounded-xl, shadow-lg, dan lainnya tanpa menginstal file CSS sendiri.-->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet"> <!--Kodingan untuk mengambil font Inter dari Google Fonts supaya tampilan teks lebih halus dan modern.-->
+    <link href="style.css" rel="stylesheet"> <!--Kodingan yang menghubungkan file CSS lokal. Dipakai untuk style tambahan atau animasi tombol.-->
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex items-center justify-center p-4"> <!-- Atribut class pada tag <body> yang berisi kumpulan utility-class dari Tailwind CSS. Mengatur tampilan dasar halaman
+    bg-gray-900 : memberi warna latar belakang yang sangat gelap (abu gelap).
+    text-white : mengatur warna teks di seluruh halaman menjadi putih.
+    min-h-screen :mengatur tinggi minimum elemen <body> sama dengan tinggi layar penuh, supaya konten selalu berada di tengah secara vertikal, tidak mepet atas.
+    flex : mengaktifkan layout flexbox pada <body>, memungkinkan properti seperti items-center dan justify-center bekerja.
+    items-center : mengatur posisi konten secara vertikal ke tengah halaman.
+    justify-center : mengatur posisi konten secara horizontal ke tengah halaman, seluruh kalkulator tampil tepat di tengah layar.
+    p-4 : Memberikan padding 1rem (sekitar 16px) pada seluruh sisi body. Membuat konten tidak menempel langsung di tepi layar.-->
+
+    <div class="w-full max-w-sm bg-gray-800 rounded-2xl shadow-2xl p-6 space-y-4"> <!-- kotak utama tempat kalkulator berada.
+    w-full → lebarnya mengikuti layar
+    max-w-sm → batas lebar maksimal ukuran small
+    bg-gray-800 → warna latar abu gelap
+    rounded-2xl → sudut melengkung besar
+    shadow-2xl → bayangan tebal agar terlihat mengambang
+    p-6 → jarak dalam 24px
+    space-y-4 → memberi jarak vertikal 16px antar elemen di dalamnya-->
+        
+    <div class="w-full max-w-sm bg-blue-200 rounded-2x1 shadow-2xl p-6 space-y-4">
+
+    
+    <div class="text-center bg-gray-700 rounded-xl p-1 mb-3">
+        <h1 class="text-white text-lg font-bold">Salsabila Mardotillah</h1>
+        <p class="text-gray-300 text-sm">1710624057</p> </div>
+    </div>
+        <!-- Jelaskan Kodingan ini apa -->
+        <div>
+            <img id="statusImage" 
+                 src="https://placehold.co/400x100/374151/E5E7EB?text=Kalkulator" 
+                 alt="Status Kalkulator"
+                 class="w-full rounded-lg transition-all duration-300 ease-in-out shadow-inner">
+         <!-- <img : tag untuk menampilkan gambar di halaman web. 
+              id="statusImage" : memberi identitas pada gambar.
+              src="https://placehold.co/400x100/..."> : alamat gambar. 
+              alt="Status Kalkulator" : teks alternatif yang tampil jika gambar gagal dimuat.
+              class="w-full rounded-lg transition-all duration-300 ease-in-out shadow-inner" : kumpulan class Tailwind CSS untuk mengatur tampilan
+                w-full : gambar memenuhi lebar container.
+                rounded-lg :sudut gambar dibuat membulat.
+                transition-all :mengaktifkan efek animasi jika ada perubahan gaya lewat JS atau hover.
+                duration-300 : durasi animasi 0.3 detik.
+                ease-in-out :animasi berjalan mulus di awal dan akhir.
+                shadow-inner :memberi bayangan ke bagian dalam gambar untuk efek lembut-->
+        </div>
+
+        <!-- Jelaskan Kodingan ini apa -->
+        <div class="bg-gray-900 rounded-lg p-4 shadow-inner"> <!-- Wadah (container) menampilkan angka dan hasil perhitungan
+                    bg-gray-900 : memberi background gelap 
+                    rounded-lg : membuat sudut container membulat.
+                    p-4 : memberi jarak di dalam kotak (padding).
+                    shadow-inner : memberikan bayangan ke bagian dalam box.-->
+            <input type="text" id="display" 
+                   class="w-full bg-transparent text-right text-5xl font-mono text-white border-0 outline-none p-2" 
+                   readonly 
+                   placeholder="0">
+            <!-- <input type="text"> :membuat kotak teks. Di kalkulator, berfungsi sebagai layar untuk menampilkan angka.
+                 id="display" : memberi nama unik pada elemen ini.
+                 class= 
+                    w-full : Lebarnya memenuhi container kalkulator.
+                    bg-transparent : Background transparan, supaya warnanya menyatu dengan warna box luar.
+                    text-right : Angka tampil rata kanan, seperti kalkulator sungguhan.
+                    text-5xl : Ukuran teks besar.
+                    font-mono : Menggunakan font monospaced (angka terlihat rapih dan proporsional).
+                    text-white : Teks berwarna putih.
+                    border-0 : Tidak ada garis pinggir.
+                    outline-none : Menghilangkan garis biru saat diklik.
+                    p-2 : Ada sedikit padding supaya teks tidak menempel di tepi.
+                    readonly: User tidak bisa mengetik langsung di displa -->
+        </div>
+
+
+        <!-- Jelaskan Kodingan ini apa -->
+        <div class="grid grid-cols-4 gap-3"> <!--  Elemen wadah untuk semua tombol kalkulator. Elemen <div> mengatur susunan tombol supaya rapi dalam bentuk grid seperti kalkulator asli.
+                    grid : Mengubah <div> menjadi grid container, semua elemen di dalamnya (tombol-tombol) akan diatur secara otomatis dalam baris dan kolom.
+                    grid-cols-4 : Mengatur grid agar memiliki 4 kolom.
+                    gap-3 : Memberi jarak antar tombol. Angka 3 setara sekitar 0.75rem (12px). -->
+
+            <!-- Jelaskan Kodingan ini apa -->
+            <button data-value="C" class="btn-calc text-2xl font-bold bg-red-600 hover:bg-red-500 rounded-lg p-5 shadow-md text-white">C</button> 
+            <button data-value="DEL" class="btn-calc text-2xl font-bold bg-gray-600 hover:bg-gray-500 rounded-lg p-5 shadow-md text-white">DEL</button>
+            <button data-value="%" class="btn-calc text-2xl font-bold bg-gray-600 hover:bg-gray-500 rounded-lg p-5 shadow-md text-white">%</button>
+            <button data-value="/" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">/</button>
+                <!--<button> ... </button> : membuat sebuah tombol yang bisa diklik.
+                    data-value="..." : Atribut ini memberi nilai yang akan dikirim ke JavaScript ketika tombol ditekan.
+                        data-value="C" : digunakan untuk clear layar
+                        data-value="DEL" : hapus satu karakter
+                        data-value="%" : operator persen
+                        data-value="/" : operator pembagian
+                    class="..." : Bagian ini berisi gaya tampilan dari tombol. 
+                    btn-calc : Class khusus yang dipakai untuk mendeteksi semua tombol lewat JavaScript (querySelectorAll('.btn-calc')) menambahkan animasi klik via CSS
+                    text-2xl : Ukuran tulisan besar.
+                    font-bold : Tulisan tebal.
+                    bg-red-600, bg-gray-600, bg-blue-600
+                    Warna tombol:
+                        C : merah
+                        DEL % : abu
+                        / : biru
+                    hover:bg-... : Warna berubah saat kursor diarahkan ke tombol.
+                    rounded-lg : Sudut tombol membulat.
+                    p-5 : Padding besar supaya tombol terlihat lebar dan nyaman ditekan.
+                    shadow-md : Memberi bayangan agar tampak sedikit terangkat.
+                    text-white : Teks pada tombol berwarna putih.--> 
+
+
+            <!--  Jelaskan Kodingan ini apa  -->
+            <button data-value="7" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">7</button>
+            <button data-value="8" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">8</button>
+            <button data-value="9" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">9</button>
+            <button data-value="*" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">*</button>
+                <!--<button> ... </button> : membuat sebuah tombol yang bisa diklik.
+                    data-value="..." : Menentukan nilai tombol yang dikirim ke JavaScript saat ditekan: 
+                        "7", "8", "9" : angka untuk ditampilkan di display.
+                        "*" : operator perkalian.
+                    class="..." : Bagian ini berisi gaya tampilan dari tombol. 
+                        btn-calc : menandai semua tombol kalkulator, dipakai JS.
+                        text-2xl : teks besar.
+                        font-bold : teks tebal.
+                        bg-gray-700 / bg-blue-600
+                        warna tombol:
+                            Angka: abu-abu
+                            Operator (*) : biru
+                        hover:bg-gray-600 / hover:bg-blue-500 : warna tombol berubah saat kursor diarahkan.
+                        rounded-lg : sudut membulat.
+                        p-5 : padding besar untuk ukuran tombol nyaman ditekan.
+                        shadow-md : bayangan tombol.
+                        text-white : teks berwarna putih.-->
+
+
+            <!--  Jelaskan Kodingan ini apa  -->
+            <button data-value="4" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">4</button>
+            <button data-value="5" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">5</button>
+            <button data-value="6" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">6</button>
+            <button data-value="-" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">-</button>
+                <!--<button> ... </button> : membuat sebuah tombol yang bisa diklik.
+                    data-value="..." : Menentukan nilai tombol yang dikirim ke JavaScript saat ditekan: 
+                        "4", "5", "6" : angka ditampilkan di layar.
+                        "-" : operator pengurangan, dipakai untuk perhitungan.
+                    class="..." : Bagian ini berisi gaya tampilan dari tombol.
+                         btn-calc : menandai semua tombol kalkulator untuk JS.
+                         text-2xl : teks besar.
+                         font-bold : teks tebal.
+                         bg-gray-700 / bg-blue-600
+                         warna tombol:
+                            Angka : abu-abu
+                            Operator (-) : biru
+                         hover:bg-gray-600 / hover:bg-blue-500 : warna tombol berubah saat mouse diarahkan.
+                         rounded-lg : sudut membulat.
+                         p-5 : padding besar agar tombol nyaman ditekan.
+                         shadow-md : memberi bayangan tombol.
+                         text-white : teks putih.--> 
+
+
+            <!--  Jelaskan Kodingan ini apa  -->
+            <button data-value="1" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">1</button>
+            <button data-value="2" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">2</button>
+            <button data-value="3" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">3</button>
+            <button data-value="+" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">+</button>
+                <!--<button> ... </button> : membuat sebuah tombol yang bisa diklik.
+                        data-value="..." : Menentukan nilai tombol yang dikirim ke JavaScript saat ditekan: 
+                            "1", "2", "3" : angka ditampilkan di display.
+                            "+" : operator penjumlahan untuk kalkulasi.
+                        class="..." : Bagian ini berisi gaya tampilan dari tombol.
+                            btn-calc : menandai tombol untuk JavaScript.
+                            text-2xl : ukuran teks besar.
+                            font-bold : teks tebal.
+                            bg-gray-700 / bg-blue-600
+                            warna tombol:
+                                Angka : abu-abu
+                                Operator (-) : biru 
+                            hover:bg-gray-600 / hover:bg-blue-500 : efek hover saat mouse diarahkan.
+                            rounded-lg : sudut membulat.
+                            p-5 : padding besar untuk kenyamanan klik.
+                            shadow-md : bayangan tombol.
+                            text-white : teks putih.-->
+
+            <!--  Jelaskan Kodingan ini apa  -->
+            <button data-value="0" class="btn-calc col-span-2 text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">0</button>
+            <button data-value="." class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">.</button>
+            <button data-value="=" class="btn-calc text-2xl font-bold bg-green-600 hover:bg-green-500 rounded-lg p-5 shadow-md text-white">=</button>
+                <!--<button> ... </button> : membuat sebuah tombol yang bisa diklik.
+                        data-value="..." : Menentukan nilai tombol yang dikirim ke JavaScript saat ditekan: 
+                            "0" : angka nol ditampilkan di layar
+                            "." : menambahkan titik desimal
+                            "=" : memicu perhitungan seluruh ekspresi pada display
+                        class="..." : Bagian ini berisi gaya tampilan dari tombol.
+                            btn-calc → tombol dikenali oleh JS
+                            col-span-2 → tombol 0 lebih panjang, menempati dua kolom grid
+                            text-2xl, font-bold → teks besar dan tebal
+                            bg-gray-700 / bg-green-600 
+                            warna tombol:
+                                Angka dan titik :abu-abu
+                                "=" : hijau (menandakan aksi utama/hitung)
+                            hover:bg-gray-600 / hover:bg-green-500 : efek saat hover
+                            rounded-lg → sudut membulat
+                            p-5 → padding besar
+                            shadow-md → bayangan tombol
+                            text-white → teks putih-->
+        </div>
+
+    </div>
+
+    <script src="myScript.js"></script> <!--Memuat file JavaScript eksternal bernama myScript.js-->
+</body>
+</html>

@@ -1,0 +1,13 @@
+
+        /* Menggunakan font Inter */
+        body {
+            font-family: 'Inter', sans-serif; /*Mengatur font default halaman menjadi Inter. Kalau Inter tidak tersedia, akan menggunakan font sans-serif standar.*/
+        }
+        /* Efek klik tombol yang lebih baik */
+        .btn-calc {
+            transition: all 0.1s ease-in-out; /*Menambahkan transisi halus untuk semua properti ketika tombol berubah, misalnya saat hover atau klik, durasinya 0.1 detik.*/
+        }
+        .btn-calc:active {
+            transform: scale(0.95); /*transform: scale(0.95) : tombol mengecil sedikit saat diklik, memberi efek ditekan.*/
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2); /*box-shadow : mengubah bayangan tombol sedikit untuk memberi kesan kedalaman.*/
+        }
